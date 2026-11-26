@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111613">
+  <title>Dead Horizon</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="game" aria-label="Dead Horizon survival game"></canvas>
+    <section id="title-screen" class="screen">
+      <div class="title-card">
+        <p class="eyebrow">QUARANTINE ZONE 04 · DAY 01</p>
+        <h1>DEAD<br><span>HORIZON</span></h1>
+        <p class="intro">No rescue is coming. Make it to morning.</p>
+        <div class="menu-actions">
+          <button id="start-button" class="primary">Begin survival</button>
+          <button id="resume-button">Resume last run</button>
+          <button id="how-button">Field notes</button>
+        </div>
+        <div id="field-notes" class="field-notes hidden">
+          <p><b>WASD</b> move · <b>SHIFT</b> sprint · <b>CTRL</b> crouch · <b>SPACE</b> melee</p>
+          <p><b>Q</b> change weapon · <b>LMB / G</b> shoot · <b>R</b> reload · <b>E</b> scavenge · <b>F</b> eat/drink</p>
+          <p><b>H</b> treat wounds · <b>I</b> inventory · <b>C</b> craft · <b>B</b> barricade · <b>ESC</b> pause</p>
+          <p>Noise travels. Darkness is dangerous. Fighting is a last resort.</p>
+        </div>
+        <p class="version">A SMALL TOWN. A LONG NIGHT. YOUR CALL.</p>
+      </div>
+    </section>
+    <section id="game-over" class="screen hidden">
+      <div class="title-card">
+        <p class="eyebrow">SIGNAL LOST</p>
+        <h2>THE END<br><span>OF YOUR RUN</span></h2>
+        <p id="death-summary" class="intro"></p>
+        <button id="restart-button" class="primary">Try again</button>
+      </div>
+    </section>
+    <div id="hud" class="hidden">
+      <div class="hud-top">
+        <div class="brand">DEAD <span>HORIZON</span></div>
+        <div id="clock" class="clock">DAY 01 · 08:00</div>
+        <div id="weapon-status" class="weapon-status">MELEE</div>
+        <div id="weather" class="weather">OVERCAST</div>
+      </div>
+      <div class="status-panel">
+        <div class="health-line"><span>CONDITION</span><strong id="health-value">100%</strong></div>
+        <div class="meter"><i id="health-meter" class="health-meter"></i></div>
+        <div class="stat-grid">
+          <span>HUNGER <b id="hunger-value">0%</b><i><em id="hunger-meter"></em></i></span>
+          <span>THIRST <b id="thirst-value">0%</b><i><em id="thirst-meter"></em></i></span>
+          <span>FATIGUE <b id="fatigue-value">0%</b><i><em id="fatigue-meter"></em></i></span>
+          <span>STAMINA <b id="stamina-value">100%</b><i><em id="stamina-meter"></em></i></span>
+        </div>
+        <div id="wound-status" class="wound-status">NO VISIBLE WOUNDS</div>
+      </div>
+      <div class="hud-bottom">
+        <div id="message" class="message">Stay quiet. Stay alive.</div>
+        <div id="prompt" class="interaction-prompt"></div>
+        <div class="controls-hint">WASD MOVE <b>·</b> SHIFT SPRINT <b>·</b> CTRL CROUCH <b>·</b> MOUSE LOOK <b>·</b> SPACE MELEE <b>·</b> Q WEAPON <b>·</b> LMB FIRE <b>·</b> R RELOAD <b>·</b> E SCAVENGE <b>·</b> ESC PAUSE</div>
+      </div>
+      <div id="panel" class="panel hidden"></div>
+      <div id="pause-overlay" class="pause-overlay hidden">
+        <div class="pause-card"><p class="eyebrow">THE WORLD KEEPS MOVING</p><h2>PAUSED</h2><p>Take a breath. Your run is saved locally.</p><button id="continue-button" class="primary">Continue</button><button id="save-menu-button">Save &amp; main menu</button></div>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
